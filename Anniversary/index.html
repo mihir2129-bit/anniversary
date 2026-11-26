@@ -1,0 +1,1538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Our First Anniversary ❤️</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #210719;
+            color: white;
+            font-family: Georgia, serif;
+            overflow: hidden;
+        }
+
+        /* BACKGROUND PHOTO */
+
+        #background {
+            position: fixed;
+            inset: 0;
+            background-image: url("photo1.jpg");
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(25, 0, 18, 0.55);
+            z-index: 1;
+        }
+
+        /* ALL PAGES */
+
+        .page {
+            position: fixed;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 75px 20px 90px;
+            overflow-y: auto;
+            z-index: 5;
+        }
+
+        .page.active {
+            display: flex;
+            animation: pageEnter 0.8s ease;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: scale(0.94);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .glass {
+            width: 100%;
+            max-width: 750px;
+            padding: 30px 20px;
+            margin: auto;
+            border-radius: 30px;
+            background: rgba(50, 0, 35, 0.55);
+            border: 1px solid #ffffff50;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 40px #ff408140;
+        }
+
+        h1 {
+            font-size: clamp(30px, 6vw, 65px);
+            color: #fff0f5;
+            text-shadow: 0 0 25px #ff4081;
+            margin: 15px 0;
+        }
+
+        h2 {
+            font-size: clamp(23px, 4vw, 38px);
+            margin: 15px 0;
+            color: #ffc1d9;
+        }
+
+        p {
+            font-size: clamp(16px, 2.5vw, 21px);
+            line-height: 1.8;
+            margin: 12px 0;
+        }
+
+        .emoji {
+            font-size: clamp(65px, 12vw, 120px);
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* BUTTONS */
+
+        button {
+            border: 1px solid #ffb6d9;
+            background: linear-gradient(
+                135deg, #ff0066, #ff69b4
+            );
+            color: white;
+            border-radius: 30px;
+            padding: 13px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 8px;
+            box-shadow: 0 0 20px #ff408160;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.06);
+        }
+
+        input {
+            width: 100%;
+            max-width: 280px;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid pink;
+            border-radius: 30px;
+            background: #ffffff20;
+            color: white;
+            text-align: center;
+            font-size: 18px;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #ffd1e3;
+        }
+
+        /* PROGRESS BAR */
+
+        #progressArea {
+            position: fixed;
+            top: 18px;
+            left: 5%;
+            width: 90%;
+            text-align: center;
+            z-index: 30;
+        }
+
+        #pageNumber {
+            color: #ffc1d9;
+            letter-spacing: 3px;
+            font-size: 12px;
+        }
+
+        .progressTrack {
+            height: 5px;
+            background: #ffffff30;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        #progress {
+            width: 10%;
+            height: 100%;
+            background: #ff69b4;
+            border-radius: 10px;
+            transition: width 0.5s;
+            box-shadow: 0 0 12px pink;
+        }
+
+        /* NAVIGATION */
+
+        #navigation {
+            position: fixed;
+            bottom: 12px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 40;
+        }
+
+        #musicButton {
+            position: fixed;
+            right: 10px;
+            top: 45px;
+            z-index: 40;
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* LIVE COUNTER */
+
+        .counter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .timeBox {
+            min-width: 75px;
+            padding: 15px;
+            background: #ff408130;
+            border: 1px solid pink;
+            border-radius: 15px;
+        }
+
+        .timeBox span {
+            display: block;
+            font-size: 35px;
+            color: #ffb6d9;
+            font-weight: bold;
+        }
+
+        /* PHOTO SLIDESHOW */
+
+        #slidePhoto {
+            width: 100%;
+            max-width: 380px;
+            height: min(45vh, 420px);
+            object-fit: contain;
+            border: 4px solid white;
+            border-radius: 20px;
+            background: #210719;
+            box-shadow: 0 0 30px #ff69b4;
+        }
+
+        #photoCaption {
+            color: #ffc1d9;
+            font-style: italic;
+        }
+
+        /* INFINITE LOVE MESSAGES */
+
+        .loveMessage {
+            position: fixed;
+            pointer-events: none;
+            font-weight: bold;
+            text-align: center;
+            max-width: 90vw;
+            z-index: 12;
+            animation: floatLove 5s forwards;
+        }
+
+        @keyframes floatLove {
+
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.5);
+            }
+
+            20% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            75% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-80px) scale(1.1);
+            }
+        }
+
+        /* FALLING ROSES */
+
+        .petal {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 3;
+            animation: falling linear forwards;
+        }
+
+        @keyframes falling {
+            to {
+                transform: translate(70px, 115vh)
+                           rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* HEART FIREWORKS */
+
+        .spark {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: explosion 1.3s forwards;
+        }
+
+        @keyframes explosion {
+            to {
+                transform: translate(var(--x), var(--y))
+                           scale(0.2);
+                opacity: 0;
+            }
+        }
+
+        /* LOVE LETTER */
+
+        .letterPaper {
+            background: linear-gradient(
+                135deg, #fff0f5, #ffc1d9
+            );
+            color: #800c40;
+            padding: 25px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 650px;
+            margin: auto;
+            box-shadow: 0 0 40px #ff4081;
+        }
+
+        .letterPaper h2 {
+            color: #b01050;
+        }
+
+        #letterText {
+            white-space: pre-wrap;
+            text-align: left;
+            max-height: 45vh;
+            overflow-y: auto;
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+        /* 3D HEART */
+
+        #heartCanvas {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .glass {
+                padding: 20px 12px;
+            }
+
+            .timeBox {
+                min-width: 60px;
+                padding: 10px;
+            }
+
+            .timeBox span {
+                font-size: 26px;
+            }
+
+            button {
+                padding: 11px 18px;
+                font-size: 14px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div id="background"></div>
+
+<div id="overlay"></div>
+
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="music" loop preload="none">
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- PROGRESS BAR -->
+
+<div id="progressArea">
+
+    <div id="pageNumber">
+        CHAPTER 01 / 10
+    </div>
+
+    <div class="progressTrack">
+        <div id="progress"></div>
+    </div>
+
+</div>
+
+
+<button id="musicButton"
+        class="hidden"
+        onclick="toggleMusic()">
+
+    🎵 Music
+
+</button>
+
+
+<!-- ================================= -->
+<!-- PAGE 1 : SECRET PASSWORD -->
+<!-- ================================= -->
+
+<section class="page active" id="page1">
+
+    <div class="glass">
+
+        <div class="emoji">🔐</div>
+
+        <h1>Only For My Vaiduuuu</h1>
+
+        <p>
+            A little secret,
+            a lifetime of love ❤️
+        </p>
+
+        <input type="password"
+               id="password"
+               placeholder="Enter Our Special Date">
+
+        <br>
+
+        <button onclick="unlock()">
+            Unlock My Heart ❤️
+        </button>
+
+        <p id="error" style="color: pink;"></p>
+
+        <p>
+            Hint: Our relationship starting date
+            <br>
+            DDMMYYYY
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 2 : SURPRISE GIFT -->
+<!-- ================================= -->
+
+<section class="page" id="page2">
+
+    <div class="glass">
+
+        <h2>Hey Vaiduuuu jiii 😘</h2>
+
+        <div class="emoji">🎁</div>
+
+        <h1>I Have A Surprise For You</h1>
+
+        <p>
+            Made with infinite love,
+            only for you.
+        </p>
+
+        <button onclick="openGift()">
+            Open Your Surprise 🎁
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 3 : ANNIVERSARY WISH -->
+<!-- ================================= -->
+
+<section class="page" id="page3">
+
+    <div class="glass">
+
+        <p style="letter-spacing: 5px;">
+            27 NOVEMBER 2026
+        </p>
+
+        <div class="emoji">❤️</div>
+
+        <h1>Happy 1st Anniversary</h1>
+
+        <h2>Vaiduuuu jiii 😘</h2>
+
+        <p>
+            One Year Down,
+            Forever To Go ♾️
+        </p>
+
+        <p>
+            You are my favourite person,
+            my happiness and my forever love.
+        </p>
+
+        <button onclick="celebrate()">
+            Celebrate Our Love 🎆
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 4 : RELATIONSHIP COUNTER -->
+<!-- ================================= -->
+
+<section class="page" id="page4">
+
+    <div class="glass">
+
+        <div class="emoji">⏳</div>
+
+        <h1>Our Beautiful Journey</h1>
+
+        <p>Since 27 November 2025 ❤️</p>
+
+        <div class="counter">
+
+            <div class="timeBox">
+                <span id="days">0</span>
+                Days
+            </div>
+
+            <div class="timeBox">
+                <span id="hours">0</span>
+                Hours
+            </div>
+
+            <div class="timeBox">
+                <span id="minutes">0</span>
+                Minutes
+            </div>
+
+            <div class="timeBox">
+                <span id="seconds">0</span>
+                Seconds
+            </div>
+
+        </div>
+
+        <p>
+            Every second with you
+            is a beautiful memory. 💕
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 5 : PHOTO SLIDESHOW -->
+<!-- ================================= -->
+
+<section class="page" id="page5">
+
+    <div class="glass">
+
+        <h1>Our Beautiful Memories 📸</h1>
+
+        <img id="slidePhoto"
+             src="photo1.jpg"
+             alt="Our beautiful memory">
+
+        <p id="photoCaption">
+            My Favourite Person ❤️
+        </p>
+
+        <button onclick="previousPhoto()">
+            ❮
+        </button>
+
+        <button onclick="nextPhoto()">
+            ❯
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 6 : INFINITE LOVE -->
+<!-- ================================= -->
+
+<section class="page" id="page6">
+
+    <div class="emoji">❤️</div>
+
+    <h1>Vaiduuuu jiii</h1>
+
+    <h2>My Love For You Is Infinite</h2>
+
+    <h1 style="font-size: 100px;">♾️</h1>
+
+    <p>
+        No words can describe
+        how much I love you.
+    </p>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 7 : 3D PARTICLE HEART -->
+<!-- ================================= -->
+
+<section class="page" id="page7">
+
+    <div class="glass">
+
+        <h1>My Heart Belongs To You</h1>
+
+        <canvas id="heartCanvas"
+                width="420"
+                height="320">
+        </canvas>
+
+        <h2>Vaiduuuu jiii ❤️</h2>
+
+        <p>You Will Always Be In My Heart</p>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 8 : SECRET LOVE LETTER -->
+<!-- ================================= -->
+
+<section class="page" id="page8">
+
+    <div class="letterPaper">
+
+        <div style="font-size: 55px;">💌</div>
+
+        <h2>My Dearest Vaiduuuu jiii</h2>
+
+        <div id="letterText"></div>
+
+        <button onclick="showFullLetter()">
+            Read Full Letter ❤️
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 9 : ROMANTIC QUESTION -->
+<!-- ================================= -->
+
+<section class="page" id="page9">
+
+    <div class="glass">
+
+        <div class="emoji">😘</div>
+
+        <h1>One Last Question</h1>
+
+        <h2>Will You Love Me Forever?</h2>
+
+        <button onclick="sayYes()">
+            YES, FOREVER ❤️
+        </button>
+
+        <button id="noButton"
+                onmouseenter="moveNo()"
+                onclick="sayNo()">
+
+            NO 🙈
+
+        </button>
+
+        <p id="answer"></p>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- PAGE 10 : FINAL CELEBRATION -->
+<!-- ================================= -->
+
+<section class="page" id="page10">
+
+    <div class="glass">
+
+        <div class="emoji">💖</div>
+
+        <h1>Together Forever</h1>
+
+        <h2>Happy 365 Days Of Love</h2>
+
+        <p>
+            27-11-2025 ❤️ 27-11-2026
+        </p>
+
+        <h2>
+            Vaiduuuu jiii
+            I Love You So Much 😘❤️
+        </h2>
+
+        <p>
+            In every lifetime,
+            I would choose you.
+        </p>
+
+        <h1 style="font-size: 75px;">♾️</h1>
+
+        <button onclick="celebrate()">
+            Celebrate Again 🎆
+        </button>
+
+        <button onclick="restart()">
+            Relive Our Surprise ❤️
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE NAVIGATION -->
+
+<div id="navigation" class="hidden">
+
+    <button onclick="previousPage()">
+        ❮ Back
+    </button>
+
+    <button id="nextButton"
+            onclick="nextPage()">
+
+        Next Surprise ❤️ ❯
+
+    </button>
+
+</div>
+
+
+<script>
+
+    // =================================
+    // PERSONAL SETTINGS
+    // =================================
+
+    const secretPassword = "27112025";
+
+    const relationshipDate =
+        new Date("2025-11-27T00:00:00+05:30");
+
+    const loveMessage =
+        "Vaiduuuu jiii I Love You So Much 😘❤️";
+
+    const photos = [
+        "photo1.jpg",
+        "photo2.jpg",
+        "photo3.jpg",
+        "photo4.jpg",
+        "photo5.jpg"
+    ];
+
+    const captions = [
+        "My Favourite Person ❤️",
+        "Every Moment With You Is Special 💕",
+        "My Happiness Begins With You 😘",
+        "You Are My Beautiful Memory 💗",
+        "Together Forever ♾️"
+    ];
+
+    let currentPage = 1;
+
+    let photoIndex = 0;
+
+    let typingTimer;
+
+    let heartFrame;
+
+    let started = false;
+
+    let noMoves = 0;
+
+    const music = document.getElementById("music");
+
+    music.volume = 0.5;
+
+
+    // =================================
+    // CHANGE PAGE
+    // =================================
+
+    function showPage(number) {
+
+        if (number < 1 || number > 10) return;
+
+        clearInterval(typingTimer);
+
+        cancelAnimationFrame(heartFrame);
+
+        document.querySelectorAll(".loveMessage")
+            .forEach(item => item.remove());
+
+        document.querySelectorAll(".page")
+            .forEach(page => {
+
+                page.classList.remove("active");
+
+            });
+
+        currentPage = number;
+
+        document.getElementById("page" + number)
+            .classList.add("active");
+
+        document.getElementById("pageNumber")
+            .innerText =
+            "CHAPTER " +
+            String(number).padStart(2, "0") +
+            " / 10";
+
+        document.getElementById("progress")
+            .style.width = number * 10 + "%";
+
+        document.getElementById("navigation")
+            .classList.toggle(
+                "hidden",
+                number < 3 || number === 10
+            );
+
+        document.getElementById("musicButton")
+            .classList.toggle("hidden", number < 3);
+
+        document.getElementById("nextButton")
+            .innerText = number === 9
+            ? "Final Surprise ❤️"
+            : "Next Surprise ❤️ ❯";
+
+        if (number === 3 || number === 10) {
+            celebrate();
+        }
+
+        if (number === 5) {
+            updatePhoto();
+        }
+
+        if (number === 7) {
+            animateHeart();
+        }
+
+        if (number === 8) {
+            typeLetter();
+        }
+
+        if (number === 9) {
+
+            noMoves = 0;
+
+            document.getElementById("noButton")
+                .style.position = "static";
+
+            document.getElementById("answer")
+                .innerText = "";
+        }
+    }
+
+    function nextPage() {
+
+        showPage(currentPage + 1);
+    }
+
+    function previousPage() {
+
+        showPage(Math.max(3, currentPage - 1));
+    }
+
+
+    // =================================
+    // SECRET PASSWORD
+    // =================================
+
+    function unlock() {
+
+        const password =
+            document.getElementById("password").value;
+
+        if (password === secretPassword) {
+
+            document.getElementById("error")
+                .innerText = "";
+
+            showPage(2);
+
+        } else {
+
+            document.getElementById("error")
+                .innerText =
+                "Wrong password! Try again my love ❤️";
+        }
+    }
+
+    document.getElementById("password")
+        .addEventListener("keydown", event => {
+
+            if (event.key === "Enter") {
+                unlock();
+            }
+        });
+
+
+    // =================================
+    // OPEN GIFT
+    // =================================
+
+    function openGift() {
+
+        started = true;
+
+        playMusic();
+
+        showPage(3);
+    }
+
+
+    // =================================
+    // BACKGROUND MUSIC
+    // =================================
+
+    function playMusic() {
+
+        music.play().then(() => {
+
+            document.getElementById("musicButton")
+                .innerText = "⏸ Pause";
+
+        }).catch(() => {
+
+            document.getElementById("musicButton")
+                .innerText = "🎵 Play";
+        });
+    }
+
+    function toggleMusic() {
+
+        if (music.paused) {
+
+            playMusic();
+
+        } else {
+
+            music.pause();
+
+            document.getElementById("musicButton")
+                .innerText = "🎵 Play";
+        }
+    }
+
+
+    // =================================
+    // LIVE RELATIONSHIP COUNTER
+    // =================================
+
+    function updateCounter() {
+
+        const difference = Math.max(
+            0,
+            new Date() - relationshipDate
+        );
+
+        const totalSeconds =
+            Math.floor(difference / 1000);
+
+        document.getElementById("days")
+            .innerText =
+            Math.floor(totalSeconds / 86400);
+
+        document.getElementById("hours")
+            .innerText =
+            Math.floor(totalSeconds % 86400 / 3600);
+
+        document.getElementById("minutes")
+            .innerText =
+            Math.floor(totalSeconds % 3600 / 60);
+
+        document.getElementById("seconds")
+            .innerText =
+            totalSeconds % 60;
+    }
+
+    updateCounter();
+
+    setInterval(updateCounter, 1000);
+
+
+    // =================================
+    // PHOTO SLIDESHOW
+    // =================================
+
+    function updatePhoto() {
+
+        document.getElementById("slidePhoto")
+            .src = photos[photoIndex];
+
+        document.getElementById("photoCaption")
+            .innerText = captions[photoIndex];
+
+        document.getElementById("background")
+            .style.backgroundImage =
+            `url("${photos[photoIndex]}")`;
+    }
+
+    function nextPhoto() {
+
+        photoIndex =
+            (photoIndex + 1) % photos.length;
+
+        updatePhoto();
+    }
+
+    function previousPhoto() {
+
+        photoIndex =
+            (photoIndex - 1 + photos.length)
+            % photos.length;
+
+        updatePhoto();
+    }
+
+    setInterval(() => {
+
+        if (started) {
+            nextPhoto();
+        }
+
+    }, 5000);
+
+
+    // =================================
+    // INFINITE RANDOM LOVE MESSAGES
+    // =================================
+
+    function createLoveMessage() {
+
+        if (currentPage !== 6) return;
+
+        const text = document.createElement("div");
+
+        text.className = "loveMessage";
+
+        text.innerText = loveMessage;
+
+        const colors = [
+            "#ffffff",
+            "#ff69b4",
+            "#ff1493",
+            "#ffb6c1",
+            "#ffd700"
+        ];
+
+        const color =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        text.style.color = color;
+
+        text.style.fontSize =
+            Math.min(
+                16 + Math.random() * 16,
+                window.innerWidth / 20
+            ) + "px";
+
+        text.style.textShadow =
+            `0 0 10px ${color}, 0 0 20px ${color}`;
+
+        document.body.appendChild(text);
+
+        text.style.left =
+            Math.random() *
+            Math.max(
+                0,
+                window.innerWidth - text.offsetWidth
+            ) + "px";
+
+        text.style.top =
+            70 + Math.random() *
+            Math.max(
+                0,
+                window.innerHeight - 200
+            ) + "px";
+
+        setTimeout(() => text.remove(), 5000);
+    }
+
+    setInterval(createLoveMessage, 300);
+
+
+    // =================================
+    // ROSE PETALS AND FLOATING HEARTS
+    // =================================
+
+    function createPetal() {
+
+        const petal = document.createElement("div");
+
+        const emojis = [
+            "🌹", "🌸", "❤️",
+            "💕", "💗", "💖", "✨"
+        ];
+
+        petal.className = "petal";
+
+        petal.innerText =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        petal.style.left =
+            Math.random() * 95 + "vw";
+
+        petal.style.fontSize =
+            15 + Math.random() * 25 + "px";
+
+        const duration = 5 + Math.random() * 5;
+
+        petal.style.animationDuration =
+            duration + "s";
+
+        document.body.appendChild(petal);
+
+        setTimeout(
+            () => petal.remove(),
+            duration * 1000
+        );
+    }
+
+    setInterval(createPetal, 350);
+
+
+    // =================================
+    // HEART FIREWORKS
+    // =================================
+
+    function fireworks(x, y) {
+
+        const emojis = [
+            "❤️", "💗", "✨", "💕", "💖"
+        ];
+
+        for (let i = 0; i < 25; i++) {
+
+            const spark =
+                document.createElement("div");
+
+            spark.className = "spark";
+
+            spark.innerText =
+                emojis[Math.floor(
+                    Math.random() * emojis.length
+                )];
+
+            spark.style.left = x + "px";
+
+            spark.style.top = y + "px";
+
+            spark.style.fontSize =
+                12 + Math.random() * 20 + "px";
+
+            const angle =
+                Math.random() * Math.PI * 2;
+
+            const distance =
+                50 + Math.random() * 160;
+
+            spark.style.setProperty(
+                "--x",
+                Math.cos(angle) * distance + "px"
+            );
+
+            spark.style.setProperty(
+                "--y",
+                Math.sin(angle) * distance + "px"
+            );
+
+            document.body.appendChild(spark);
+
+            setTimeout(
+                () => spark.remove(),
+                1300
+            );
+        }
+    }
+
+    function celebrate() {
+
+        for (let i = 0; i < 10; i++) {
+
+            setTimeout(() => {
+
+                fireworks(
+                    Math.random() * window.innerWidth,
+                    Math.random() * window.innerHeight
+                );
+
+            }, i * 300);
+        }
+    }
+
+    document.addEventListener("click", event => {
+
+        if (started) {
+
+            fireworks(
+                event.clientX,
+                event.clientY
+            );
+        }
+    });
+
+
+    // =================================
+    // SECRET LOVE LETTER
+    // =================================
+
+    const letterMessage = `My Dearest Vaiduuuu jiii 😘❤️
+
+Happy 1st Anniversary, Meri Jaan!
+
+Aaj hamare relationship ko ek saal complete ho gaya.
+
+Pata hi nahi chala ki tumhare saath ye ek saal itni jaldi kaise beet gaya.
+
+Tumhare saath bitaya hua har ek moment mere liye bahut special hai.
+
+Tumhari smile meri happiness hai, tumhari awaaz mera favourite sound hai aur tum meri life ki sabse beautiful feeling ho.
+
+Hamare beech kabhi masti, kabhi nok-jhok, kabhi gussa aur kabhi bahut sara pyaar raha hai.
+
+Lekin in sabke beech tum mere liye hamesha special rahi ho.
+
+Thank you meri life mein aane ke liye.
+
+Thank you mujhe samajhne ke liye.
+
+Thank you mere saath itni beautiful memories banane ke liye.
+
+Main chahta hu ki hum hamesha ek dusre ka saath dein, ek dusre ko samjhein aur apne saare dreams pure karein.
+
+Ye sirf hamara first year hai.
+
+Abhi to puri zindagi baaki hai.
+
+I Love You Today.
+I Love You Tomorrow.
+I Love You Forever.
+
+Vaiduuuu jiii I Love You So Much 😘❤️
+
+Happy 365 Days Of Togetherness!
+
+Forever Yours,
+With Infinite Love ❤️♾️`;
+
+
+    function typeLetter() {
+
+        clearInterval(typingTimer);
+
+        const text =
+            document.getElementById("letterText");
+
+        text.innerText = "";
+
+        text.scrollTop = 0;
+
+        const characters = Array.from(letterMessage);
+
+        let index = 0;
+
+        typingTimer = setInterval(() => {
+
+            if (index < characters.length) {
+
+                text.textContent += characters[index];
+
+                index++;
+
+                text.scrollTop = text.scrollHeight;
+
+            } else {
+
+                clearInterval(typingTimer);
+            }
+
+        }, 30);
+    }
+
+    function showFullLetter() {
+
+        clearInterval(typingTimer);
+
+        const text =
+            document.getElementById("letterText");
+
+        text.textContent = letterMessage;
+
+        text.scrollTop = 0;
+    }
+
+
+    // =================================
+    // ROMANTIC YES / NO QUESTION
+    // =================================
+
+    function moveNo() {
+
+        if (noMoves >= 3) return;
+
+        const button =
+            document.getElementById("noButton");
+
+        button.style.position = "fixed";
+
+        button.style.left =
+            Math.random() *
+            Math.max(
+                0,
+                window.innerWidth - button.offsetWidth - 20
+            ) + "px";
+
+        button.style.top =
+            70 + Math.random() *
+            Math.max(
+                0,
+                window.innerHeight - button.offsetHeight - 180
+            ) + "px";
+
+        noMoves++;
+    }
+
+    function sayYes() {
+
+        document.getElementById("answer")
+            .innerText =
+            "Yayyy! Together Forever 😘❤️";
+
+        celebrate();
+
+        setTimeout(() => {
+
+            if (currentPage === 9) {
+                showPage(10);
+            }
+
+        }, 1800);
+    }
+
+    function sayNo() {
+
+        document.getElementById("noButton")
+            .style.position = "static";
+
+        document.getElementById("answer")
+            .innerText =
+            "Thank you for every beautiful memory ❤️";
+    }
+
+
+    // =================================
+    // 3D ROTATING PARTICLE HEART
+    // =================================
+
+    const canvas =
+        document.getElementById("heartCanvas");
+
+    const ctx = canvas.getContext("2d");
+
+    const particles = [];
+
+    for (let i = 0; i < 700; i++) {
+
+        const t =
+            Math.random() * Math.PI * 2;
+
+        const fill =
+            Math.sqrt(Math.random());
+
+        const x =
+            16 * Math.pow(Math.sin(t), 3);
+
+        const y =
+            13 * Math.cos(t)
+            - 5 * Math.cos(2 * t)
+            - 2 * Math.cos(3 * t)
+            - Math.cos(4 * t);
+
+        particles.push({
+
+            x: x * fill * 8,
+
+            y: -y * fill * 8,
+
+            z: (Math.random() - 0.5) * 45,
+
+            size: 1 + Math.random() * 2
+
+        });
+    }
+
+    let rotation = 0;
+
+    function animateHeart() {
+
+        if (currentPage !== 7) return;
+
+        ctx.clearRect(
+            0, 0,
+            canvas.width,
+            canvas.height
+        );
+
+        rotation += 0.012;
+
+        const pulse =
+            1 + Math.sin(rotation * 4) * 0.06;
+
+        particles.forEach(p => {
+
+            const x =
+                p.x * Math.cos(rotation)
+                - p.z * Math.sin(rotation);
+
+            const z =
+                p.x * Math.sin(rotation)
+                + p.z * Math.cos(rotation);
+
+            const perspective =
+                450 / (450 + z);
+
+            const screenX =
+                canvas.width / 2
+                + x * perspective * pulse;
+
+            const screenY =
+                canvas.height / 2
+                + p.y * perspective * pulse;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                screenX,
+                screenY,
+                p.size * perspective,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle =
+                z > 0 ? "#ff69b4" : "#ff1744";
+
+            ctx.shadowBlur = 10;
+
+            ctx.shadowColor = "#ff1493";
+
+            ctx.fill();
+        });
+
+        ctx.shadowBlur = 0;
+
+        heartFrame =
+            requestAnimationFrame(animateHeart);
+    }
+
+
+    // =================================
+    // RESTART SURPRISE
+    // =================================
+
+    function restart() {
+
+        started = false;
+
+        music.pause();
+
+        music.currentTime = 0;
+
+        photoIndex = 0;
+
+        updatePhoto();
+
+        document.getElementById("password")
+            .value = "";
+
+        showPage(1);
+    }
+
+</script>
+
+</body>
+
+</html>
